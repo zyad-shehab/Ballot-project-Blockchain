@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الاقتراع اللامركزي - Ballot DApp</title>
+    
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --error-color: #dc3545;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #dee2e6;
+            --font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            padding: 40px;
+            background-color: var(--bg-color);
+            color: #343a40;
+            line-height: 1.6;
+            direction: rtl; /* لضمان دعم اللغة العربية بشكل صحيح */
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            color: #495057;
+        }
+
+        /* تنسيق الأزرار (Buttons) */
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+
+        .primary-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* تنسيق حقول الإدخال (Inputs) */
+        input[type="text"], input[type="number"] {
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            width: 100%;
+            box-sizing: border-box; /* لضمان بقاء الحجم داخل الـ width المحدد */
+            max-width: 350px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        /* قسم حالة المحفظة */
+        #wallet-status {
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 6px;
+            margin-top: 10px;
+            text-align: right;
+            border: 1px dashed var(--border-color);
+        }
+        
+        /* قسم المخرجات والرسائل */
+        #output {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            min-height: 50px;
+            font-weight: bold;
+            text-align: right;
+        }
+        
+        .message-success {
+            background-color: #d4edda;
+            color: var(--success-color);
+            border: 1px solid #c3e6cb;
+        }
+        
+        .message-error {
+            background-color: #f8d7da;
+            color: var(--error-color);
+            border: 1px solid #f5c6cb;
+        }
+        
+        .message-loading {
+             background-color: #fff3cd;
+             color: #856404;
+             border: 1px solid #ffeeba;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗳️ نظام الاقتراع اللامركزي</h1>
+
+        <div class="form-group">
+            <h2>1. الاتصال بـ MetaMask</h2>
+            <button onclick="connectWallet()" class="primary-btn">الاتصال بالمحفظة</button>
+            <p id="wallet-status">... يُرجى الاتصال ...</p>
+        </div>
+
+        <div class="form-group">
+            <h2>2. منح حق التصويت (للرئيس فقط)</h2>
+            <p>عنوان المصوت:</p>
+            <input type="text" id="voterAddress" placeholder="0x..." style="direction: ltr;">
+            <button onclick="giveRight()" class="primary-btn">منح الحق</button>
+        </div>
+
+        <div class="form-group">
+            <h2>3. التصويت</h2>
+            <p>أدخل رقم المقترح (0، 1، 2، إلخ):</p>
+            <input type="number" id="proposalIndex" placeholder="مثال: 0">
+            <button onclick="castVote()" class="primary-btn">التصويت</button>
+        </div>
+
+        <div class="form-group">
+            <h2>4. عرض الفائز</h2>
+            <button onclick="getWinner()" class="primary-btn">من هو الفائز؟</button>
+        </div>
+
+        <div id="output" class="message-loading">
+            نتائج العمليات ستظهر هنا...
+        </div>
+    </div>
+    <!-- <script src="https://cdn.ethers.io/lib/ethers-5.2.umd.min.js"></script> -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.2.0/ethers.umd.min.js"></script>
+
+    <script src="app.js"></script>
+</body>
+</html>
